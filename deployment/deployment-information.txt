@@ -1,0 +1,22 @@
+========================================================================
+FreelanceFlow - Deployment Record
+========================================================================
+Student            : Lin Yirong (21191905)
+Course             : CSIT5760 Blockchain and Smart Contracts
+Network            : sepolia
+Chain ID           : 11155111
+Contract           : FreelanceFlow
+Contract address   : 0x042B2FC847A82202f4cBEAC638f1d38FCda062b1
+Deployer address   : 0xb56F832d46f01ad7E7B1f7DF5EbDE3A698B8cf9A
+Deployment tx hash : 0x3a02bb61e3d1890e6f6ade7960a5a59b0f4cb25fad10d4dfc48232cbef0f8a24
+Block number       : 12238073
+Block timestamp    : 2026-11-29T17:03:48.000Z
+Compiler version   : 0.8.24 (0.8.24+commit.e11b9ed9)
+Optimizer          : enabled, runs = 200
+EVM version        : paris
+Constructor args   : none
+Deployment tool    : Hardhat 2.30.0
+Deployed at (UTC)  : 2026-11-29T17:03:51.479Z
+Etherscan URL      : https://sepolia.etherscan.io/address/0x042B2FC847A82202f4cBEAC638f1d38FCda062b1#code
+Verification       : npx hardhat verify --network sepolia 0x042B2FC847A82202f4cBEAC638f1d38FCda062b1
+========================================================================

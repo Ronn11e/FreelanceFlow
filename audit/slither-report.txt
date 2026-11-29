@@ -1,0 +1,34 @@
+================================================================
+Slither static analysis - raw tool output
+================================================================
+Project        : FreelanceFlow (CSIT5760 individual project)
+Contract in scope: contracts/FreelanceFlow.sol
+Tool           : Slither 0.11.6
+Python         : 3.13.18 (isolated venv)
+Compiler       : solc 0.8.24, optimizer enabled runs=200, evmVersion paris
+Command        : slither . --compile-force-framework hardhat --hardhat-ignore-compile --filter-paths "contracts/mocks|node_modules"
+Excluded       : contracts/mocks (test-only mocks), node_modules, @openzeppelin (audited upstream)
+Run at (UTC)   : 2026-11-29 14:46
+Machine output : audit/slither-report.json
+================================================================
+
+INFO:Detectors:
+Detector: timestamp
+FreelanceFlow.createOrder(address,uint256,bytes32) (contracts/FreelanceFlow.sol#133-154) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deadline <= block.timestamp (contracts/FreelanceFlow.sol#141)
+FreelanceFlow.release(uint256) (contracts/FreelanceFlow.sol#164-178) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= order.deadline (contracts/FreelanceFlow.sol#168)
+FreelanceFlow.refundAfterDeadline(uint256) (contracts/FreelanceFlow.sol#186-200) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < order.deadline (contracts/FreelanceFlow.sol#190)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in FreelanceFlow.release(uint256) (contracts/FreelanceFlow.sol#164-178):
+	- (success,None) = address(freelancer).call{value: amount}() (contracts/FreelanceFlow.sol#174)
+Low level call in FreelanceFlow.refundAfterDeadline(uint256) (contracts/FreelanceFlow.sol#186-200):
+	- (success,None) = address(client).call{value: amount}() (contracts/FreelanceFlow.sol#196)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (9 contracts with 102 detectors), 5 result(s) found

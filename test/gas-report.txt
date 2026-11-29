@@ -1,0 +1,84 @@
+
+> freelanceflow@1.0.0 test
+> hardhat test
+
+Compiled 6 Solidity files successfully (evm target: paris).
+
+  FreelanceFlow
+    Deployment
+      √ T-D01 deploys with an empty order book and no privileged role
+    createOrder - positive
+      √ T-C01 creates a Funded order, escrows the ETH, and emits OrderCreated
+      √ T-C02 assigns sequential ids and keeps each order independent
+    createOrder - validation
+      √ T-C03 rejects zero value
+      √ T-C04 rejects the zero address as freelancer
+      √ T-C05 rejects the client as its own freelancer
+      √ T-C06 rejects a past deadline
+      √ T-C07 rejects a deadline equal to the current block timestamp
+    Access control
+      √ T-A01 the freelancer cannot release the deposit
+      √ T-A02 an unrelated account cannot release the deposit
+      √ T-A03 the freelancer cannot refund the deposit
+      √ T-A04 an unrelated account cannot refund the deposit
+    release
+      √ T-R01 the client releases before the deadline and the freelancer is paid once
+      √ T-R02 release one second before the deadline succeeds
+      √ T-R03 release at exactly the deadline reverts
+      √ T-R04 release after the deadline reverts
+    refundAfterDeadline
+      √ T-F01 the client refunds after the deadline and receives the deposit back
+      √ T-F02 refund at exactly the deadline succeeds
+      √ T-F03 refund one second before the deadline reverts
+    State and repetition
+      √ T-S01 a released order is terminal: no second release and no refund
+      √ T-S02 a refunded order is terminal: no release and no second refund
+      √ T-S03 settling one order does not affect another open order
+      √ T-S04 an untouched past-deadline order stays Funded (client inaction locks funds)
+    Unknown orders and Ether handling
+      √ T-E01 unknown ids (0 and out of range) revert
+      √ T-E02 a rejecting freelancer blocks release and leaves the order Funded
+      √ T-E03 a reentrant client cannot obtain a second refund
+      √ T-E04 the contract rejects plain ETH transfers
+      √ T-E05 accepts the minimum non-zero payment of 1 wei
+      √ T-E06 a rejecting client blocks refund and leaves the order Funded
+      √ T-E07 a reentrant freelancer cannot obtain a second release
+    Event auditability
+      √ T-V01 a third party can reconstruct an order from public events
+
+·-----------------------------------------------|---------------------------|-------------|-----------------------------·
+|             Solc version: 0.8.24              ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
+················································|···························|·············|······························
+|  Methods                                                                                                              │
+························|·······················|·············|·············|·············|···············|··············
+|  Contract             ·  Method               ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+························|·······················|·············|·············|·············|···············|··············
+|  FreelanceFlow        ·  createOrder          ·     143721  ·     160821  ·     159415  ·           49  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  FreelanceFlow        ·  refundAfterDeadline  ·          -  ·          -  ·      61669  ·           11  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  FreelanceFlow        ·  release              ·          -  ·          -  ·      66131  ·            8  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  ReentrantClient      ·  armReentrancy        ·          -  ·          -  ·      43608  ·            1  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  ReentrantClient      ·  createOrder          ·          -  ·          -  ·     215500  ·            1  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  ReentrantFreelancer  ·  arm                  ·          -  ·          -  ·      88256  ·            1  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  RejectingClient      ·  createOrder          ·          -  ·          -  ·     171260  ·            1  ·          -  │
+························|·······················|·············|·············|·············|···············|··············
+|  Deployments                                  ·                                         ·  % of limit   ·             │
+················································|·············|·············|·············|···············|··············
+|  FreelanceFlow                                ·          -  ·          -  ·     540488  ·        0.9 %  ·          -  │
+················································|·············|·············|·············|···············|··············
+|  ReentrantClient                              ·          -  ·          -  ·     241926  ·        0.4 %  ·          -  │
+················································|·············|·············|·············|···············|··············
+|  ReentrantFreelancer                          ·          -  ·          -  ·     156909  ·        0.3 %  ·          -  │
+················································|·············|·············|·············|···············|··············
+|  RejectingClient                              ·          -  ·          -  ·     193185  ·        0.3 %  ·          -  │
+················································|·············|·············|·············|···············|··············
+|  RejectingReceiver                            ·          -  ·          -  ·      84341  ·        0.1 %  ·          -  │
+·-----------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+
+  31 passing (2s)
+

@@ -1,0 +1,22 @@
+{
+  "student": "Lin Yirong (21191905)",
+  "course": "CSIT5760 Blockchain and Smart Contracts",
+  "network": "sepolia",
+  "chainId": 11155111,
+  "contractName": "FreelanceFlow",
+  "address": "0x042B2FC847A82202f4cBEAC638f1d38FCda062b1",
+  "deployer": "0xb56F832d46f01ad7E7B1f7DF5EbDE3A698B8cf9A",
+  "transactionHash": "0x3a02bb61e3d1890e6f6ade7960a5a59b0f4cb25fad10d4dfc48232cbef0f8a24",
+  "blockNumber": 12238073,
+  "blockTimestamp": "2026-11-29T17:03:48.000Z",
+  "compilerVersion": "0.8.24",
+  "solcLongVersion": "0.8.24+commit.e11b9ed9",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "evmVersion": "paris",
+  "hardhatVersion": "2.30.0",
+  "deployedAt": "2026-11-29T17:03:51.479Z",
+  "etherscanUrl": "https://sepolia.etherscan.io/address/0x042B2FC847A82202f4cBEAC638f1d38FCda062b1#code"
+}

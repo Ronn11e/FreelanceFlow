@@ -1,0 +1,147 @@
+=== Test run (npm test) ===
+Date (UTC): 2026-11-29 14:46
+Node: v22.23.2 / npm 10.9.8 / Hardhat 2.30.0 / solc 0.8.24
+
+
+> freelanceflow@1.0.0 test
+> hardhat test
+
+
+
+  FreelanceFlow
+    Deployment
+      √ T-D01 deploys with an empty order book and no privileged role (958ms)
+    createOrder - positive
+      √ T-C01 creates a Funded order, escrows the ETH, and emits OrderCreated (102ms)
+      √ T-C02 assigns sequential ids and keeps each order independent
+    createOrder - validation
+      √ T-C03 rejects zero value
+      √ T-C04 rejects the zero address as freelancer (40ms)
+      √ T-C05 rejects the client as its own freelancer
+      √ T-C06 rejects a past deadline
+      √ T-C07 rejects a deadline equal to the current block timestamp
+    Access control
+      √ T-A01 the freelancer cannot release the deposit (40ms)
+      √ T-A02 an unrelated account cannot release the deposit
+      √ T-A03 the freelancer cannot refund the deposit
+      √ T-A04 an unrelated account cannot refund the deposit
+    release
+      √ T-R01 the client releases before the deadline and the freelancer is paid once
+      √ T-R02 release one second before the deadline succeeds
+      √ T-R03 release at exactly the deadline reverts
+      √ T-R04 release after the deadline reverts
+    refundAfterDeadline
+      √ T-F01 the client refunds after the deadline and receives the deposit back
+      √ T-F02 refund at exactly the deadline succeeds
+      √ T-F03 refund one second before the deadline reverts
+    State and repetition
+      √ T-S01 a released order is terminal: no second release and no refund
+      √ T-S02 a refunded order is terminal: no release and no second refund
+      √ T-S03 settling one order does not affect another open order
+      √ T-S04 an untouched past-deadline order stays Funded (client inaction locks funds)
+    Unknown orders and Ether handling
+      √ T-E01 unknown ids (0 and out of range) revert
+      √ T-E02 a rejecting freelancer blocks release and leaves the order Funded (41ms)
+      √ T-E03 a reentrant client cannot obtain a second refund
+      √ T-E04 the contract rejects plain ETH transfers
+      √ T-E05 accepts the minimum non-zero payment of 1 wei
+      √ T-E06 a rejecting client blocks refund and leaves the order Funded
+      √ T-E07 a reentrant freelancer cannot obtain a second release
+    Event auditability
+      √ T-V01 a third party can reconstruct an order from public events
+
+
+  31 passing (2s)
+
+
+=== Coverage run (npm run coverage) ===
+
+> freelanceflow@1.0.0 coverage
+> hardhat coverage
+
+
+Version
+=======
+> solidity-coverage: v0.8.17
+
+Instrumenting for coverage...
+=============================
+
+> FreelanceFlow.sol
+> mocks\ReentrantClient.sol
+> mocks\ReentrantFreelancer.sol
+> mocks\RejectingClient.sol
+> mocks\RejectingReceiver.sol
+
+Compilation:
+============
+
+Compiled 6 Solidity files successfully (evm target: paris).
+
+Network Info
+============
+> HardhatEVM: v2.30.0
+> network:    hardhat
+
+
+
+  FreelanceFlow
+    Deployment
+      √ T-D01 deploys with an empty order book and no privileged role (61ms)
+    createOrder - positive
+      √ T-C01 creates a Funded order, escrows the ETH, and emits OrderCreated (60ms)
+      √ T-C02 assigns sequential ids and keeps each order independent (40ms)
+    createOrder - validation
+      √ T-C03 rejects zero value
+      √ T-C04 rejects the zero address as freelancer
+      √ T-C05 rejects the client as its own freelancer
+      √ T-C06 rejects a past deadline
+      √ T-C07 rejects a deadline equal to the current block timestamp
+    Access control
+      √ T-A01 the freelancer cannot release the deposit
+      √ T-A02 an unrelated account cannot release the deposit
+      √ T-A03 the freelancer cannot refund the deposit
+      √ T-A04 an unrelated account cannot refund the deposit
+    release
+      √ T-R01 the client releases before the deadline and the freelancer is paid once
+      √ T-R02 release one second before the deadline succeeds (44ms)
+      √ T-R03 release at exactly the deadline reverts
+      √ T-R04 release after the deadline reverts
+    refundAfterDeadline
+      √ T-F01 the client refunds after the deadline and receives the deposit back (63ms)
+      √ T-F02 refund at exactly the deadline succeeds
+      √ T-F03 refund one second before the deadline reverts (41ms)
+    State and repetition
+      √ T-S01 a released order is terminal: no second release and no refund
+      √ T-S02 a refunded order is terminal: no release and no second refund
+      √ T-S03 settling one order does not affect another open order
+      √ T-S04 an untouched past-deadline order stays Funded (client inaction locks funds)
+    Unknown orders and Ether handling
+      √ T-E01 unknown ids (0 and out of range) revert
+      √ T-E02 a rejecting freelancer blocks release and leaves the order Funded (47ms)
+      √ T-E03 a reentrant client cannot obtain a second refund (38ms)
+      √ T-E04 the contract rejects plain ETH transfers
+      √ T-E05 accepts the minimum non-zero payment of 1 wei
+      √ T-E06 a rejecting client blocks refund and leaves the order Funded (43ms)
+      √ T-E07 a reentrant freelancer cannot obtain a second release
+    Event auditability
+      √ T-V01 a third party can reconstruct an order from public events (38ms)
+
+
+  31 passing (968ms)
+
+--------------------------|----------|----------|----------|----------|----------------|
+File                      |  % Stmts | % Branch |  % Funcs |  % Lines |Uncovered Lines |
+--------------------------|----------|----------|----------|----------|----------------|
+ contracts\               |      100 |      100 |      100 |      100 |                |
+  FreelanceFlow.sol       |      100 |      100 |      100 |      100 |                |
+ contracts\mocks\         |      100 |       50 |      100 |      100 |                |
+  ReentrantClient.sol     |      100 |       50 |      100 |      100 |                |
+  ReentrantFreelancer.sol |      100 |       50 |      100 |      100 |                |
+  RejectingClient.sol     |      100 |      100 |      100 |      100 |                |
+  RejectingReceiver.sol   |      100 |      100 |      100 |      100 |                |
+--------------------------|----------|----------|----------|----------|----------------|
+All files                 |      100 |    94.12 |      100 |      100 |                |
+--------------------------|----------|----------|----------|----------|----------------|
+
+> Istanbul reports written to ./coverage/ and ./coverage.json
