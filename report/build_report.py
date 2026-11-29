@@ -434,7 +434,7 @@ DEPLOY_CONFIG_ROWS = [
     ("Deployment tool", "Hardhat 2.30.0; scripts/deploy.js writes the deployment record"),
     ("Deployer wallet", "Dedicated test-only EOA funded from a Sepolia faucet"),
     ("Deployment date / time", "[[DEPLOYED_AT]]"),
-    ("Verification command", "npx hardhat verify --network sepolia <CONTRACT_ADDRESS>"),
+    ("Verification command", "npx hardhat verify --network sepolia 0x042B2FC847A82202f4cBEAC638f1d38FCda062b1"),
 ]
 
 DEPLOY_INFO_HEADER = ["Contract", "Address", "Tx hash / block", "Verified URL"]
@@ -823,7 +823,7 @@ CONTENT["4.2 Deployment Information"] = [
     ("p", "One contract, no constructor arguments, so one row is the whole record. The values are copied from deployment/deployment-information.txt, which the deployment script writes; the same values appear in the README so that the repository and the report agree."),
 ]
 TRAILING["deployinfo"] = [
-    ("note", "The bracketed fields above are filled from deployment/deployment-information.txt after the Sepolia deployment; scripts/fill-report-placeholders.ps1 performs the substitution and exports the PDF in one step."),
+    ("note", "The values above are copied from deployment/deployment-information.txt; scripts/fill-report-placeholders.ps1 reads the same JSON record and writes them into this table, so the report cannot disagree with the deployment record."),
     ("p", "The deployer address is recorded as well, because it is the only account with any distinctive role in the deployment, and it is a dedicated test wallet: no key with real value was ever used, and the private key exists only in the git-ignored .env file. The block number and transaction hash are recorded so that the deployment itself is checkable independently of the address."),
 ]
 
@@ -1101,7 +1101,7 @@ def main():
 
     t = table_by_header(DEPLOY_INFO_HEADER)
     if t is not None:
-        fill_table(t, DEPLOY_INFO_HEADER, DEPLOY_INFO_ROWS, [3.2, 4.6, 5.4, 3.4], 8.0)
+        fill_table(t, DEPLOY_INFO_HEADER, DEPLOY_INFO_ROWS, [2.4, 4.8, 4.6, 4.8], 7.6)
         render_blocks(doc, t._tbl, TRAILING["deployinfo"])
 
     t = table_by_header(TEST_HEADER)

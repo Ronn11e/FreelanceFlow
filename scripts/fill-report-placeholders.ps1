@@ -48,9 +48,14 @@ if ($dep.chainId -ne 11155111) {
     throw "deployment-sepolia.json reports chainId $($dep.chainId); expected 11155111 (Sepolia)."
 }
 
-$deployedAt = $dep.blockTimestamp
-if ($deployedAt -match '^\d{4}-\d{2}-\d{2}T') {
-    $deployedAt = ([datetime]$deployedAt).ToUniversalTime().ToString("dd MMMM yyyy HH:mm UTC", [Globalization.CultureInfo]::InvariantCulture)
+$invariant = [Globalization.CultureInfo]::InvariantCulture
+$raw = $dep.blockTimestamp
+if ($raw -is [datetime]) {
+    $deployedAt = $raw.ToUniversalTime().ToString("dd MMMM yyyy HH:mm UTC", $invariant)
+} elseif ([string]$raw -match '^\d{4}-\d{2}-\d{2}T') {
+    $deployedAt = ([datetime]::Parse([string]$raw, $invariant)).ToUniversalTime().ToString("dd MMMM yyyy HH:mm UTC", $invariant)
+} else {
+    $deployedAt = [string]$raw
 }
 
 if (-not $SubmissionDate) { $SubmissionDate = "30 November 2026" }
