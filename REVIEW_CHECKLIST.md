@@ -93,6 +93,25 @@ F-06 是流程类问题且已修复，保留在表里是加分项而不是扣分
 | `scripts/fill-report-placeholders.ps1` | 新增：读部署 JSON → 替换 8 个占位符 → 更新目录 → 导出 PDF（已在副本上用假数据验证通过） |
 | `README.md` | 修正 §1 目录树（补齐 4 个 mock、`report/`、审计与测试证据文件），补报告与占位符说明 |
 
-## 8. 时间建议
+## 8. 部署后复核（2026-11-30 02:00）
+
+上表第 3、4、10 项已在部署后关闭，实测记录如下：
+
+| 项 | 结果 |
+|---|---|
+| Sepolia 部署 | 合约 `0x042B2FC847A82202f4cBEAC638f1d38FCda062b1`，tx `0x3a02bb61…8a24`，block 12238073，2026-11-29 17:03 UTC，部署钱包 `0xb56F832d…8cf9A`（余额 0.2398 ETH，实际花费 0.0002 ETH） |
+| Etherscan 验证 | **Exact Match**：`v0.8.24+commit.e11b9ed9`、Optimization `Yes with 200 runs`、`paris EvmVersion`，与 §4.1 表逐项一致 |
+| 截图 | `screenshots/deployment.png`（交易页）、`verification.png`（Code 页徽章）、`testing.png`（`31 passing`） |
+| 报告 | 8 个占位符全部替换，28 页，检查单 8 条已勾选 |
+| 仓库 | `https://github.com/Ronn11e/FreelanceFlow`（public，35 个跟踪文件，无 `.env` / `node_modules`） |
+| 打包 | `21191905_LinYirong_CSIT5760_FinalProject.zip`（1.65 MB，32 个条目，0 个禁带文件） |
+
+过程中修掉的两个环境问题，记录备查：
+
+1. **Etherscan 域名被污染**：本机 DNS 把它指向 `202.160.128.16`，直连必超时；Clash Verge 的实际代理端口是 **7897**（不是常见的 7890），`curl`/`node` 需要显式指定才会走代理。
+2. **Etherscan 停用 V1 接口**：`hardhat.config.js` 里 `etherscan.apiKey` 原本是 `{ sepolia: KEY }` 的按网络写法，会被判定为 V1 而拒绝；改成单字符串（v2）后验证一次通过。此改动只影响验证通道，不影响编译与部署设置。
+3. **PowerShell 7 把 ISO 日期自动转成 DateTime**，直接替换进 Word 会显示成 `11/29/2026 17:03:48`；脚本已改为显式按 `dd MMMM yyyy HH:mm UTC` 格式化。
+
+## 9. 时间建议
 
 距离截止不到 36 小时。优先顺序：**部署（第 2 步）→ 验证（第 3 步）→ 填占位符出 PDF（第 5 步）→ 截图（第 4 步）→ 打包（第 6 步）**。截图可以在验证之后补，报告与 PDF 必须在打包之前定稿；如果 RPC 或 faucet 出问题，先把报告 §4.2 与附录 E 的字段填成"未部署"并显式说明，也比留占位符交上去好——但那样第 3、4 项仍然是零分，所以部署应作为第一优先。
