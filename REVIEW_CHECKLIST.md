@@ -22,9 +22,9 @@
 | 5 | 测试覆盖 positive / negative / boundary-state | ✅ | 31 passing；合约语句/分支/函数/行 100% |
 | 6 | 测试文档字段完整、截图不作为唯一证据 | ✅ | 报告 §5.2 表以 5 列承载 7 项字段（Purpose 与 Precondition、Expected 与 Actual 各合并一列；31 行中 25 行写明 `Actual: same`，其余写明具体实际结果）；原始输出见 `test/*.txt`；截图仅作佐证 |
 | 7 | 安全分析（工具 + 人工）、findings 字段 + retest | ✅ | `audit/README.md` F-01–F-06，逐条含适用性、影响、控制、复测证据 |
-| 8 | 报告按模板 Ch1–Ch7 + References + Appendix A–F | ✅ | 28 页 A4，目录已更新，8 个占位符全部替换，检查单 8 条已勾 |
+| 8 | 报告按模板 Ch1–Ch7 + References + Appendix A–F | ✅ | 29 页 A4，目录已更新（含 Use of AI 一节），8 个占位符全部替换，检查单 8 条已勾 |
 | 9 | README 覆盖规定条目且与实物一致 | ✅ | §1 目录树、§6 部署表填真值、§7 验证章节 |
-| 10 | 打包命名与结构、不含私钥/`node_modules` | ✅ | ZIP 2.77 MB / 37 条目 / 0 禁带文件 |
+| 10 | 打包命名与结构、不含私钥/`node_modules` | ✅ | ZIP 2.67 MB / 35 条目 / 0 禁带文件；`REVIEW_CHECKLIST.md` 作为内部审查记录不入包 |
 
 ## 1. 合约层
 

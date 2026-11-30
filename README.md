@@ -38,9 +38,9 @@ FreelanceFlow/
 │   └── verification-proof.txt     # Etherscan v2 API record of the exact-match verification
 ├── report/
 │   ├── CSIT5760_Final_Project_Report_LinYirong_21191905.docx / .pdf
-│   ├── build_report.py            # template filler + PDF export (repository tool, not shipped)
+│   ├── build_report.py            # template filler (repository tool; not included in the submission package)
 │   └── figures/                   # figure1-architecture.png, figure2-state-machine.png
-├── REVIEW_CHECKLIST.md            # compliance self-check against the guideline
+├── REVIEW_CHECKLIST.md            # internal compliance check (repository tool; not included in the package)
 ├── hardhat.config.js
 ├── package.json
 ├── .env.example
@@ -48,6 +48,8 @@ FreelanceFlow/
 ```
 
 The order struct field is named `referenceHash` because `reference` is a reserved keyword in Solidity 0.8.24; it carries the same meaning as "reference" in the proposal.
+
+Two folder names differ from the guideline's recommended structure because they follow the development environment: tests live in `test/` (Hardhat's fixed convention) rather than `tests/`, and the deployment and interaction scripts live in `scripts/` rather than `deployment/deployment-script`. The scripts write their output into `deployment/`, so the package still contains the required deployment record and the script that produced it.
 
 ## 2. Software prerequisites
 
@@ -281,12 +283,16 @@ Do not include `node_modules/`, `.env`, private keys, seed phrases, or API keys.
 
 | Artefact | Produced by | Notes |
 |---|---|---|
-| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | `report/build_report.py` (repository tool, not shipped), then Word (TOC update + export) | Filled from the official template; 28 pages |
+| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | `report/build_report.py` (repository tool, not included in the submission package), then Word (TOC update + export) | Filled from the official template; 29 pages |
 | `report/figures/figure1-architecture.png`, `figure2-state-machine.png` | `scripts/make-figures.ps1` | Regenerated rather than drawn once by hand |
 | `audit/slither-report.txt`, `audit/slither-report.json` | Slither 0.11.6 | Verbatim output, with tool, command, date and exclusions recorded in the header |
 | `test/test-output.txt`, `test/gas-report.txt` | `npm test` / `npm run coverage` / `REPORT_GAS=true npm test` | Evidence behind §5.3 of the report |
 
 After the Sepolia deployment, `scripts/fill-report-placeholders.ps1` reads `deployment/deployment-sepolia.json`, replaces the eight bracketed fields in the report, updates the table of contents and exports the PDF, so the report and the deployment record cannot disagree.
+
+## 16. Use of AI
+
+Generative AI tools were used during this project as drafting and review aids: for language editing and structuring of the report, for consistency checks between the report, the contract source, the test output, the audit output and the deployment record, and for reviewing the contract and test code for correctness and style. No AI tool held a key, signed a transaction or ran the deployment; the Sepolia deployment and verification were performed with the author's own wallet and `scripts/deploy.js`. Every technical claim, code excerpt and number in the repository was checked against the corresponding artefact, and the author is responsible for the accuracy, originality and explainability of the submission. The report makes the same statement in its "Use of AI" section, as §13 of the guideline requires.
 
 ## Acknowledgements
 
