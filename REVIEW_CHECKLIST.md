@@ -20,7 +20,7 @@
 | 3 | Sepolia 部署 + 10 项元数据 | ✅ | `deployment/deployment-sepolia.json`、`deployment-information.txt`、`standard-json-input.json`；地址 `0x042B…062b1`，block `12238073` |
 | 4 | Etherscan 精确匹配验证 | ✅ | Code 页 Exact Match；链接与截图 `screenshots/verification.png`；API 记录 `audit/verification-proof.txt` |
 | 5 | 测试覆盖 positive / negative / boundary-state | ✅ | 31 passing；合约语句/分支/函数/行 100% |
-| 6 | 测试文档字段完整、截图不作为唯一证据 | ⚠️ | 报告 §5.2 的 `Expected / actual` 合为一列，信息齐全但未分列；`test/*.txt` 提供原始输出 |
+| 6 | 测试文档字段完整、截图不作为唯一证据 | ✅ | 报告 §5.2 表以 5 列承载 7 项字段（Purpose 与 Precondition、Expected 与 Actual 各合并一列；31 行中 25 行写明 `Actual: same`，其余写明具体实际结果）；原始输出见 `test/*.txt`；截图仅作佐证 |
 | 7 | 安全分析（工具 + 人工）、findings 字段 + retest | ✅ | `audit/README.md` F-01–F-06，逐条含适用性、影响、控制、复测证据 |
 | 8 | 报告按模板 Ch1–Ch7 + References + Appendix A–F | ✅ | 28 页 A4，目录已更新，8 个占位符全部替换，检查单 8 条已勾 |
 | 9 | README 覆盖规定条目且与实物一致 | ✅ | §1 目录树、§6 部署表填真值、§7 验证章节 |
