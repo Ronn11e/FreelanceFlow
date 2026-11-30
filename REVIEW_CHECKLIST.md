@@ -87,7 +87,7 @@ F-06 属流程问题且已修复，保留在表里说明审查在最后一步重
 | 根目录 | `report.pdf`、`README.md`、`REVIEW_CHECKLIST.md`、`hardhat.config.js`、`package.json`、`package-lock.json`、`.env.example`、`.gitignore` |
 | 合约 / 测试 | `contracts/`（主合约 + 4 个 mock）、`test/`（测试、输出、gas） |
 | 部署 / 审计 | `deployment/` 4 件；`audit/` 4 件（README、原始输出、机读输出、验证证明） |
-| 报告 | `report/`（docx、pdf、`build_report.py`、figures） |
+| 报告 | `report/`（docx、pdf、figures；生成脚本 `build_report.py` 仅留在仓库，不进提交包） |
 | 截图 | `deployment.png`、`verification.png`、`testing.png` |
 | 禁带项 | 无 `.env`、无 `node_modules` / `artifacts` / `cache` / `coverage`，无密钥、助记词 |
 | PDF 一致性 | `report.pdf`、`report/…pdf` 与源 PDF 必须逐字节一致；每次重打包后用 `Get-FileHash` 比对三者，不以固定哈希值作为判断依据 |

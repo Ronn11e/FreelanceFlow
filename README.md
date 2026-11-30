@@ -38,7 +38,7 @@ FreelanceFlow/
 │   └── verification-proof.txt     # Etherscan v2 API record of the exact-match verification
 ├── report/
 │   ├── CSIT5760_Final_Project_Report_LinYirong_21191905.docx / .pdf
-│   ├── build_report.py            # fills the official template
+│   ├── build_report.py            # template filler + PDF export (repository tool, not shipped)
 │   └── figures/                   # figure1-architecture.png, figure2-state-machine.png
 ├── REVIEW_CHECKLIST.md            # compliance self-check against the guideline
 ├── hardhat.config.js
@@ -281,7 +281,7 @@ Do not include `node_modules/`, `.env`, private keys, seed phrases, or API keys.
 
 | Artefact | Produced by | Notes |
 |---|---|---|
-| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | `report/build_report.py`, then Word (TOC update + export) | Filled from the official template; 28 pages |
+| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | `report/build_report.py` (repository tool, not shipped), then Word (TOC update + export) | Filled from the official template; 28 pages |
 | `report/figures/figure1-architecture.png`, `figure2-state-machine.png` | `scripts/make-figures.ps1` | Regenerated rather than drawn once by hand |
 | `audit/slither-report.txt`, `audit/slither-report.json` | Slither 0.11.6 | Verbatim output, with tool, command, date and exclusions recorded in the header |
 | `test/test-output.txt`, `test/gas-report.txt` | `npm test` / `npm run coverage` / `REPORT_GAS=true npm test` | Evidence behind §5.3 of the report |
