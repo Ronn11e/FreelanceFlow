@@ -51,11 +51,7 @@ foreach ($dir in @("contracts", "test", "deployment", "audit", "screenshots", "s
     }
 }
 
-# The report generator is a repository tool, not a submission artefact: the
-# package ships the PDF, the DOCX and the figures, not the script that built them.
-Remove-Item -LiteralPath (Join-Path $pkg "report\build_report.py") -ErrorAction SilentlyContinue
-
-foreach ($file in @("README.md", "REVIEW_CHECKLIST.md", "hardhat.config.js", "package.json", "package-lock.json", ".env.example", ".gitignore")) {
+foreach ($file in @("README.md", "hardhat.config.js", "package.json", "package-lock.json", ".env.example", ".gitignore")) {
     $src = Join-Path $root $file
     if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination $pkg -Force }
 }

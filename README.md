@@ -29,8 +29,13 @@ FreelanceFlow/
 │   ├── deploy.js                  # deploys and writes deployment records
 │   ├── interact.js                # show / create / release / refund helper
 │   ├── make-figures.ps1           # regenerates the two report figures
-│   └── fill-report-placeholders.ps1  # fills the report from the deployment record
-├── deployment/                    # generated deployment records
+│   ├── fill-report-placeholders.ps1  # fills the report from the deployment record
+│   └── package.ps1                # assembles and zips the submission package
+├── deployment/
+│   ├── deployment-information.txt # human-readable deployment record
+│   ├── deployment-sepolia.json    # machine-readable deployment record
+│   ├── standard-json-input.json   # exact compiler input used for verification
+│   └── README.md
 ├── audit/
 │   ├── README.md                  # scope, methodology, findings log, retest evidence
 │   ├── slither-report.txt         # verbatim tool output
@@ -38,12 +43,16 @@ FreelanceFlow/
 │   └── verification-proof.txt     # Etherscan v2 API record of the exact-match verification
 ├── report/
 │   ├── CSIT5760_Final_Project_Report_LinYirong_21191905.docx / .pdf
-│   ├── build_report.py            # template filler (repository tool; not included in the submission package)
 │   └── figures/                   # figure1-architecture.png, figure2-state-machine.png
-├── REVIEW_CHECKLIST.md            # internal compliance check (repository tool; not included in the package)
+├── screenshots/
+│   ├── deployment.png             # deployment transaction page
+│   ├── verification.png           # verified contract page, exact match
+│   └── testing.png                # npm test run and coverage summary
 ├── hardhat.config.js
 ├── package.json
+├── package-lock.json
 ├── .env.example
+├── .gitignore
 └── README.md
 ```
 
@@ -283,7 +292,7 @@ Do not include `node_modules/`, `.env`, private keys, seed phrases, or API keys.
 
 | Artefact | Produced by | Notes |
 |---|---|---|
-| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | `report/build_report.py` (repository tool, not included in the submission package), then Word (TOC update + export) | Filled from the official template; 29 pages |
+| `report/CSIT5760_Final_Project_Report_LinYirong_21191905.pdf` | Word (official template; text, table of contents and PDF export) | Filled from the official template; 29 pages |
 | `report/figures/figure1-architecture.png`, `figure2-state-machine.png` | `scripts/make-figures.ps1` | Regenerated rather than drawn once by hand |
 | `audit/slither-report.txt`, `audit/slither-report.json` | Slither 0.11.6 | Verbatim output, with tool, command, date and exclusions recorded in the header |
 | `test/test-output.txt`, `test/gas-report.txt` | `npm test` / `npm run coverage` / `REPORT_GAS=true npm test` | Evidence behind §5.3 of the report |
