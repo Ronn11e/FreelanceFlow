@@ -243,7 +243,7 @@ The two windows are disjoint (`< deadline` versus `>= deadline`), and terminal s
 | Transfer failure / lost deposit | Low-level `call{value:}` return value checked on both payout paths; failure reverts the whole transaction, restoring state and balance | T-E02, T-E06 |
 | Funds locked by client inaction | Accepted limitation, documented; the client can always refund after the deadline, but must submit the transaction | T-S04 |
 | Data exposure | Only parties, amount, deadline, status and an opaque `bytes32` reference are stored; the reference must be a hash of non-sensitive material | Contract review |
-| Stray ETH / forced balance | No `receive`/`fallback`; plain transfers revert, so the contract holds ETH only against open orders | T-E04 |
+| Stray ETH / forced balance | No `receive`/`fallback`; plain transfers revert, so apart from forced ETH the contract holds ETH only against open orders. Forced ETH (F-04) can leave the total balance above the sum of open orders; it is unattributable and cannot be extracted, but does not change what any order settles | T-E04 |
 | Timestamp manipulation | `block.timestamp` is used only for the deadline window; a validator can shift it by seconds, which is within the agreed commercial tolerance and cannot redirect funds | Manual review |
 | Integer arithmetic | Solidity 0.8.24 checked arithmetic; no unchecked blocks, no casts | Compiler settings |
 

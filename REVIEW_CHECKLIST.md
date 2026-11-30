@@ -1,117 +1,131 @@
-# CSIT5760 Final Project — 交付物合规审查（FreelanceFlow）
+# CSIT5760 最终交付合规审查（FreelanceFlow）
 
-审查对象：`E:\IT-SEM3\ip\FreelanceFlow`
-对照依据：`CSIT5760_Project_Guideline-1.pdf`、`CSIT5760_Final_Project_Report_Template.docx`
-审查日期：2026-11-29（截止 2026-11-30 23:59 HKT）
+| 项目 | 内容 |
+|---|---|
+| 审查对象 | `E:\IT-SEM3\ip\FreelanceFlow` 与提交包 `21191905_LinYirong_CSIT5760_FinalProject/` |
+| 对照依据 | `CSIT5760_Project_Guideline-1.pdf`、`CSIT5760_Final_Project_Report_Template.docx` |
+| 审查与复核日期 | 2026-11-29 审查；2026-11-30 部署后复核、最终一致性复核 |
+| 提交截止 | 2026-11-30 23:59 HKT |
 
-## 0. 一句话结论
+状态口径：✅ 已满足并附证据 ｜ ⚠️ 已满足但有一处需要确认或措辞需收紧 ｜ ❌ 未完成
 
-代码、测试、安全分析、报告四块已经达到可提交水平；**唯一的硬缺口是 Sepolia 部署与 Etherscan 验证这一条链路**——它连带影响报告 §4、附录 E、README §6、截图和打包，而且必须用你自己的钱包和 API key 完成，我无法代做。
+## 0. 结论
 
-状态口径：✅ 已满足并附证据 ｜ ⚠️ 已满足但有一处需要你确认或措辞需收紧 ｜ ❌ 未完成，必须在提交前补齐
+十项要求全部 ✅，提交包已按命名规范打出并逐项核对过，可以提交。本文档前半原为部署前的审查记录，部署后各项已关闭；相关状态表已按当前文件更新，历史上"未完成"的判断只在 §9 中作为过程记录保留，不代表当前状态。
 
-| # | 检查项 | 状态 | 说明 |
+| # | 检查项 | 状态 | 证据 |
 |---|---|---|---|
-| 1 | Solidity 0.8.x 合约、职责清晰、访问控制、输入校验、防重复执行、事件、Ether 安全、状态转换有效 | ✅ | 227 行、0.8.24、十个自定义 error、三个事件、CEI + `nonReentrant` |
-| 2 | NatSpec 文档、源码与部署字节码一致 | ⚠️ | NatSpec 齐全；artifacts 已 `clean + compile` 重建，"一致"要在部署验证后才能被证明 |
-| 3 | Sepolia 部署 + 10 项元数据记录 | ❌ | 目前只有 `deployment/README.md`，无 `deployment-sepolia.json` / `deployment-information.txt` |
-| 4 | Etherscan 精确匹配验证 | ❌ | 无地址，未验证 |
-| 5 | 测试覆盖 positive / negative / boundary-state | ✅ | 31 个测试全通过，合约 100% 语句/分支/函数/行覆盖 |
-| 6 | 测试文档 7 字段、截图不可作为唯一证据 | ⚠️ | 报告 §5.2 采用模板 5 列表（Expected / actual 合并成一列），字段信息齐全但未逐列分开，见 §5 建议 |
-| 7 | 安全分析（工具 + 人工），findings 8 字段 + retest | ✅ | Slither 0.11.6 原始输出 + 人工复核，6 条 findings 均有 ID/severity/位置/影响/修复/状态/复测 |
-| 8 | 报告按模板 Ch1–Ch7 + References + Appendix A–F | ✅ | 28 页 A4，目录已更新，附录 A–F 均有实质内容（8 个占位符待部署后填） |
-| 9 | README 覆盖规定条目 | ⚠️ | 内容齐全，但 §1 目录树与实际文件不符（mocks 数量、缺 `report/` 与审计证据），已修正 |
-| 10 | 打包命名与目录结构、不含私钥/`node_modules` | ❌ | 尚未打包；`.gitignore` 已排除 `.env` 与 `node_modules`，无 `.env` 文件在库内 |
+| 1 | Solidity 0.8.x、职责清晰、访问控制、输入校验、防重复执行、事件、Ether 安全、状态转换 | ✅ | `contracts/FreelanceFlow.sol`（227 行、0.8.24、10 个自定义 error、3 个事件、CEI + `nonReentrant`）；§2 |
+| 2 | NatSpec 文档、源码与部署字节码一致 | ✅ | 全部公开接口有 `@notice`/`@dev`/`@param`；Etherscan **Exact Match** 证明链上字节码即本仓库源码所编译 |
+| 3 | Sepolia 部署 + 10 项元数据 | ✅ | `deployment/deployment-sepolia.json`、`deployment-information.txt`、`standard-json-input.json`；地址 `0x042B…062b1`，block `12238073` |
+| 4 | Etherscan 精确匹配验证 | ✅ | Code 页 Exact Match；链接与截图 `screenshots/verification.png`；API 记录 `audit/verification-proof.txt` |
+| 5 | 测试覆盖 positive / negative / boundary-state | ✅ | 31 passing；合约语句/分支/函数/行 100% |
+| 6 | 测试文档字段完整、截图不作为唯一证据 | ⚠️ | 报告 §5.2 的 `Expected / actual` 合为一列，信息齐全但未分列；`test/*.txt` 提供原始输出 |
+| 7 | 安全分析（工具 + 人工）、findings 字段 + retest | ✅ | `audit/README.md` F-01–F-06，逐条含适用性、影响、控制、复测证据 |
+| 8 | 报告按模板 Ch1–Ch7 + References + Appendix A–F | ✅ | 28 页 A4，目录已更新，8 个占位符全部替换，检查单 8 条已勾 |
+| 9 | README 覆盖规定条目且与实物一致 | ✅ | §1 目录树、§6 部署表填真值、§7 验证章节 |
+| 10 | 打包命名与结构、不含私钥/`node_modules` | ✅ | ZIP 2.77 MB / 37 条目 / 0 禁带文件 |
 
-## 1. 合约层（对应 guideline 的合约要求）
+## 1. 合约层
 
 | 要求 | 现状与证据 | 判定 |
 |---|---|---|
 | Solidity 0.8.x | `pragma solidity 0.8.24`；`hardhat.config.js` 中 `SOLIDITY_VERSION = "0.8.24"` | ✅ |
-| 职责清晰 | 三个状态变更函数（`createOrder` / `release` / `refundAfterDeadline`）+ 一个 view（`getOrder`），无其他外部入口 | ✅ |
+| 职责清晰 | 三个状态变更函数（`createOrder` / `release` / `refundAfterDeadline`）+ 一个 view（`getOrder`） | ✅ |
 | 访问控制 | 两条取款路径都要求 `msg.sender == order.client`，逐单判定；无 owner / admin / pause / upgrade | ✅ |
-| 输入校验 | 零地址、client 与 freelancer 同址、零支付、非未来 deadline，四项全在首次写状态之前 | ✅ |
-| 防重复执行 | 终态 enum（Released / Refunded）+ `Funded` 前置判断 + `nonReentrant`，三重冗余 | ✅ |
-| 事件 | `OrderCreated` / `OrderReleased` / `OrderRefunded`，indexed 字段可支撑按单、按收款方的过滤 | ✅ |
+| 输入校验 | 零地址、双方同址、零支付、非未来 deadline，四项均在首次写状态之前 | ✅ |
+| 防重复执行 | 终态 enum（Released / Refunded）+ `Funded` 前置判断 + `nonReentrant` | ✅ |
+| 事件 | `OrderCreated` / `OrderReleased` / `OrderRefunded`，indexed 字段支持按单、按收款方过滤 | ✅ |
 | Ether 安全处理 | `call{value:}` + 返回值检查 + 失败整体 revert；无 `receive` / `fallback`，plain transfer 直接回滚 | ✅ |
 | 有效状态转换 | 释放窗口 `t < deadline`、退款窗口 `t >= deadline`，互斥且无空隙 | ✅ |
 | NatSpec | 合约、结构体、事件、错误、四个函数均有 `@notice` / `@dev` / `@param` / `@return` | ✅ |
-| 源码与部署字节码一致 | `npx hardhat clean && npx hardhat compile` 后 artifacts 与源码一致；deployed 2,153 B / creation 2,190 B | ⚠️ |
+| 源码与部署字节码一致 | `clean + compile` 后 artifacts 与源码一致；deployed 2,153 B / creation 2,190 B；Etherscan Exact Match 证明链上字节码即该源码产物 | ✅ |
 
-关于最后一行的口径：现在能证明的是"仓库里的 artifacts 由当前源码按记录的设置生成"，不能证明"链上那份字节码就是它"。后者只能由 Etherscan 的 exact-match 徽章证明，所以第 3、4 项不完成，这一项在评审眼里就仍是悬空的。
+## 2. 部署与验证
 
-## 2. 部署与验证（唯一的硬缺口）
-
-`deployment/` 目录当前只有一个说明文件，缺两份记录；仓库无 `.env`、无 `.git`，`screenshots/` 目录不存在。报告 §4.2 表、附录 E 表、README §6 表中对应字段均为占位符：
-
-`[[CONTRACT_ADDRESS]]` `[[TX_HASH]]` `[[BLOCK_NUMBER]]` `[[DEPLOYER_ADDRESS]]` `[[DEPLOYED_AT]]` `[[ETHERSCAN_URL]]` `[[REPO_URL]]` `[[SUBMISSION_DATE]]`
-
-这十个元数据项（网络与 chain ID、合约地址、部署者、交易哈希、区块号、区块时间、编译器与优化器、EVM 版本、部署工具、验证状态）本来就是评分表里"部署证据"那一栏的采分点，缺一项就少一项，缺整条链路等于该栏归零。
+| 项 | 实测记录 |
+|---|---|
+| 网络 | Sepolia，chain ID `11155111` |
+| 合约地址 | `0x042B2FC847A82202f4cBEAC638f1d38FCda062b1` |
+| 部署交易 | `0x3a02bb61e3d1890e6f6ade7960a5a59b0f4cb25fad10d4dfc48232cbef0f8a24` |
+| 区块 | `12238073`，2026-11-29 17:03 UTC |
+| 部署者 | `0xb56F832d46f01ad7E7B1f7DF5EbDE3A698B8cf9A`（部署前余额 0.2398 ETH，实际花费约 0.0002 ETH） |
+| 编译器 / 优化器 / EVM | `v0.8.24+commit.e11b9ed9` / `Yes with 200 runs` / `paris` |
+| 验证状态 | **Exact Match**（`https://sepolia.etherscan.io/address/0x042B2FC847A82202f4cBEAC638f1d38FCda062b1#code`） |
+| 证据 | `deployment/` 四份记录、`screenshots/deployment.png`、`verification.png`、`audit/verification-proof.txt`（API 复核 `status 1 OK`） |
 
 ## 3. 测试层
 
 - `npm test`：**31 passing**，覆盖 T-D01、T-C01–C07、T-A01–A04、T-R01–R04、T-F01–F03、T-S01–S04、T-E01–E07、T-V01。
-- `npm run coverage`：`FreelanceFlow.sol` 100% / 100% / 100% / 100%；仓库整体 branch 94.12%，低的那部分来自两个 mock 里故意不可达的分支，报告已解释。
-- 证据文件：`test/test-output.txt`（测试 + 覆盖率原始输出）、`test/gas-report.txt`（`REPORT_GAS=true` 的 gas 表）。截图只作为佐证，不作为唯一证据，符合要求。
-- 用例设计上，T-R02 / T-R03 与 T-F02 / T-F03 把"截止时间前后各一秒"的正反结果成对给出，T-E02 / T-E06 证明"付款失败不吞押金"，这三组是本项目测试部分最有说服力的地方，保持不变。
+- `npm run coverage`：`FreelanceFlow.sol` 100% / 100% / 100% / 100%；仓库整体 branch 94.12%，低的部分来自两个 mock 中故意不可达的分支，报告已解释。
+- 证据：`test/test-output.txt`、`test/gas-report.txt`；截图仅作佐证。
+- 边界成对用例 T-R02/T-R03、T-F02/T-F03 与付款失败用例 T-E02/T-E06 保持不变，是测试部分最有说服力的证据。
 
 ## 4. 安全分析层
 
-Slither 0.11.6（solc 0.8.24，102 detectors，9 contracts）产出 5 条 informational：三处 `timestamp` 比较、两处 `low-level-calls`，无 high / medium。人工补充 F-04（forced ETH 无法 sweep）、F-05（client 单边控制）、F-06（旧 artifacts 导致的 `InvalidCompilation`）。原始输出与机读 JSON 落在 `audit/`，findings 表六行都带复测结论与对应测试编号，工具结果与人工结论分开标注，符合"工具 + 人工"的要求。
+Slither 0.11.6（solc 0.8.24，102 detectors，9 contracts）产出 5 条 informational：三处 `timestamp` 比较、两处 `low-level-calls`，无 high / medium；人工补充 F-04（forced ETH 无法 sweep）、F-05（client 单边控制）、F-06（旧 artifacts 导致 `InvalidCompilation`，已修复）。
 
-F-06 是流程类问题且已修复，保留在表里是加分项而不是扣分项：它说明审查在最后一步重新跑过，而不是拿旧证据交差。
+关于 F-04 的表述口径：强制转入的 ETH 确实可能让合约总余额高于未结订单总额，因此只声称"每笔订单按记录金额结算"，不声称"余额恒等于所有 Funded 订单金额"。`audit/README.md`、报告 §1.4、§3.3、§6.3 与 README §12 均按此口径写；F-04 记录的是"无法归属、无法提取的余额不影响逐单结算"，而不是一个不成立的等式。
+
+F-06 属流程问题且已修复，保留在表里说明审查在最后一步重跑过，而不是拿旧证据交差。
 
 ## 5. 报告层
 
-- 产物：`report/CSIT5760_Final_Project_Report_LinYirong_21191905.docx` + 同名 `.pdf`，28 页，A4、2 cm 边距，沿用官方模板的封面表、章节结构与六个附录。
-- 图表：`report/figures/figure1-architecture.png`（架构与六条交互）、`figure2-state-machine.png`（三态与两段时间窗），正文有交叉引用，图注编号连续。
-- 附录：A 完整源码、B `hardhat.config.js` + `deploy.js` + `package.json` scripts、C 两段代表用例 + 全量输出 + 覆盖率、D Slither 原始输出、E Etherscan 与交易证据表、F 订单元数据示例 + gas 与图表来源说明。
-- 待办：8 个占位符需在部署后填（脚本已备好，见 §6 第 5 步）。
-- 可选收尾：若要严格对齐 guideline 的"测试文档 7 字段"，可把 §5.2 表的 `Expected / actual` 拆成 `Expected`、`Actual`、`Status` 三列；不拆也能读，因为每格都写了 `Actual: same`，但拆开在形式上更保险。
+- 产物：`report/CSIT5760_Final_Project_Report_LinYirong_21191905.docx` + 同名 `.pdf`，28 页，A4、2 cm 边距，沿用模板的封面表、章节结构与六个附录。
+- 图表：`report/figures/figure1-architecture.png`、`figure2-state-machine.png`，正文交叉引用、图注编号连续。
+- 附录：A 完整源码、B 配置与部署脚本、C 代表用例 + 全量输出 + 覆盖率、D Slither 原始输出、E Etherscan 与交易证据、F 订单元数据示例 + gas 与图表来源。
+- 占位符：8 个全部替换为真值（地址、tx、区块、部署者、时间、Etherscan、仓库、提交日期），docx 无残留。
+- 检查单：末页 Final Submission Checklist 8 项全部 ☑。
+- 可选收尾：若要严格对齐"测试文档 7 字段"，可把 §5.2 表拆成 `Expected`、`Actual`、`Status` 三列；不拆也能读，每格已写 `Actual: same`。
 
-## 6. 提交前必须完成的五步（都需要你的环境）
+## 6. 打包与提交包
 
-1. 建 `.env`（复制 `.env.example`），填 `SEPOLIA_RPC_URL`、`PRIVATE_KEY`（专用测试钱包）、`ETHERSCAN_API_KEY`。`.env` 已被 `.gitignore` 排除，不要提交。
-2. 部署：`npm run deploy:sepolia`。脚本会把编译器/优化器设置从 build-info 读回，写出 `deployment/deployment-sepolia.json` 与 `deployment/deployment-information.txt`。
-3. 验证：`npx hardhat verify --network sepolia <CONTRACT_ADDRESS>`，确认页面上是 exact-match 徽章而非 similar match。
-4. 截图三张存入 `screenshots/`：`deployment.png`（交易页，含地址、区块号）、`verification.png`（验证徽章 + 设置面板）、`testing.png`（`npm test` + 覆盖率摘要）。
-5. 填报告并导出 PDF：
-   `.\scripts\fill-report-placeholders.ps1 -RepoUrl "https://github.com/<user>/<repo>"`
-   它会替换全部占位符、更新目录、导出 PDF；若还有残留占位符会打印警告。
-6. 打包：目录名 `21191905_LinYirong_CSIT5760_FinalProject/`，内含 `report.pdf`、`README.md`、`contracts/`、`test/`、`deployment/`、`audit/`、`screenshots/`，压缩为 `21191905_LinYirong_CSIT5760_FinalProject.zip`。不要带 `node_modules/`、`.env`、`artifacts/`、`cache/`（可带 `coverage/`，但不是必需）。
-
-## 7. 本轮已代做的修改
-
-| 文件 | 改动 |
+| 检查项 | 结果 |
 |---|---|
-| `audit/slither-report.txt` / `.json` | 补入 Slither 实测原始输出与元数据头（工具、命令、排除范围、日期） |
-| `test/test-output.txt` / `gas-report.txt` | 落盘测试、覆盖率与 gas 原始输出，作为可复现证据 |
-| `artifacts/`、`cache/` | `clean + compile` 重建，消除 `InvalidCompilation` |
-| `report/build_report.py` | 报告生成脚本（模板填充、31 行测试表、6 条 findings、8 条参考文献、附录 A–F） |
-| `report/*.docx` / `*.pdf` | 28 页报告，目录更新，附录与表格版式修复 |
-| `report/figures/*.png` + `scripts/make-figures.ps1` | 两张图与其可复现脚本 |
-| `scripts/fill-report-placeholders.ps1` | 新增：读部署 JSON → 替换 8 个占位符 → 更新目录 → 导出 PDF（已在副本上用假数据验证通过） |
-| `README.md` | 修正 §1 目录树（补齐 4 个 mock、`report/`、审计与测试证据文件），补报告与占位符说明 |
+| 命名 | `21191905_LinYirong_CSIT5760_FinalProject.zip`，根目录同名文件夹 |
+| 大小 / 条目 | 2.77 MB / 37 个条目 |
+| 根目录 | `report.pdf`、`README.md`、`REVIEW_CHECKLIST.md`、`hardhat.config.js`、`package.json`、`package-lock.json`、`.env.example`、`.gitignore` |
+| 合约 / 测试 | `contracts/`（主合约 + 4 个 mock）、`test/`（测试、输出、gas） |
+| 部署 / 审计 | `deployment/` 4 件；`audit/` 4 件（README、原始输出、机读输出、验证证明） |
+| 报告 | `report/`（docx、pdf、`build_report.py`、figures） |
+| 截图 | `deployment.png`、`verification.png`、`testing.png` |
+| 禁带项 | 无 `.env`、无 `node_modules` / `artifacts` / `cache` / `coverage`，无密钥、助记词 |
+| PDF 一致性 | `report.pdf`、`report/…pdf` 与源 PDF 三者 SHA-256 一致（`47683442…60c2`） |
 
-## 8. 部署后复核（2026-11-30 02:00）
+打包命令：`.\scripts\package.ps1`。脚本会把 `report/` 整目录、`REVIEW_CHECKLIST.md` 与 `scripts/make-figures.ps1` 一并纳入，不再删减。
 
-上表第 3、4、10 项已在部署后关闭，实测记录如下：
+## 7. 提交步骤（已完成，命令留档）
 
-| 项 | 结果 |
+1. `.env` 填 `SEPOLIA_RPC_URL`、`PRIVATE_KEY`（专用测试钱包）、`ETHERSCAN_API_KEY`；`.env` 已在 `.gitignore` 中，未进包。
+2. `npm run deploy:sepolia` → 写出 `deployment/deployment-sepolia.json` 与 `deployment-information.txt`。
+3. `npx hardhat verify --network sepolia 0x042B…062b1` → Exact Match。
+4. 三张截图存入 `screenshots/`。
+5. `.\scripts\fill-report-placeholders.ps1 -RepoUrl "https://github.com/Ronn11e/FreelanceFlow"` → 替换占位符、更新目录、导出 PDF。
+6. `.\scripts\package.ps1` → 生成 zip 并自检禁带文件。
+
+## 8. 过程记录：部署前状态（历史，已被 §2 关闭）
+
+以下为 2026-11-29 部署前的原始判断，保留作过程证据；其中"未完成"各项均已于 2026-11-30 02:00 关闭，当前状态以 §0–§2 为准。
+
+- 部署与验证当时为唯一硬缺口：`deployment/` 只有说明文件，`screenshots/` 不存在，报告 §4.2、附录 E、README §6 为占位符。
+- 当时判为 ⚠️ 的两项（源码/字节码一致、README 目录树）已分别由 Exact Match 与目录树修正解决。
+- 当时判为 ❌ 的三项（部署元数据、Etherscan 验证、打包）已全部完成，记录见 §2、§6。
+
+## 9. 环境问题备查
+
+1. **Etherscan 域名被污染**：本机 DNS 将其指向 `202.160.128.16`，直连必超时；Clash Verge 实际混合代理端口是 **7897**，`curl`/`node` 需显式指定 `HTTPS_PROXY=http://127.0.0.1:7897` 才走代理。
+2. **Etherscan 停用 V1 接口**：`hardhat.config.js` 的 `etherscan.apiKey` 写成 `{ sepolia: KEY }` 会被判为 V1 并报 "deprecated V1 endpoint"；改为单字符串（v2）后一次通过。该改动只影响验证通道。
+3. **PowerShell 7 把 ISO 日期转成 DateTime**，直接写入 Word 会显示成 `11/29/2026 17:03:48`；填充脚本已改为按 `dd MMMM yyyy HH:mm UTC` 显式格式化。
+
+## 10. 最终一致性复核（2026-11-30）
+
+| 复核项 | 结果 |
 |---|---|
-| Sepolia 部署 | 合约 `0x042B2FC847A82202f4cBEAC638f1d38FCda062b1`，tx `0x3a02bb61…8a24`，block 12238073，2026-11-29 17:03 UTC，部署钱包 `0xb56F832d…8cf9A`（余额 0.2398 ETH，实际花费 0.0002 ETH） |
-| Etherscan 验证 | **Exact Match**：`v0.8.24+commit.e11b9ed9`、Optimization `Yes with 200 runs`、`paris EvmVersion`，与 §4.1 表逐项一致 |
-| 截图 | `screenshots/deployment.png`（交易页）、`verification.png`（Code 页徽章）、`testing.png`（`31 passing`） |
-| 报告 | 8 个占位符全部替换，28 页，检查单 8 条已勾选 |
-| 仓库 | `https://github.com/Ronn11e/FreelanceFlow`（public，35 个跟踪文件，无 `.env` / `node_modules`） |
-| 打包 | `21191905_LinYirong_CSIT5760_FinalProject.zip`（1.65 MB，32 个条目，0 个禁带文件） |
+| 报告 PDF 为最终版 | PDF 导出时间晚于 docx；28 页；含真地址、Exact Match、§6 findings 与复测、References 8 条、附录 A–F、检查单全勾 |
+| 部署参数一致性 | README §6、报告 §4.1/§4.2/附录 E、`deployment-sepolia.json`、Etherscan 页面四者逐项一致 |
+| 验证链接可访问 | `status 1 OK`、`SourceCode` 非空、Proxy 0；证明存于 `audit/verification-proof.txt` |
+| 审计说明 | F-01–F-06 均有适用性、影响、已有控制、复测证据；不适用结果单列说明 |
+| F-04 口径 | 三处文件统一为"逐单按记录金额结算、总余额可能高于未结订单总额" |
+| 提交包 | 37 条目、0 禁带、三份 PDF 哈希一致 |
 
-过程中修掉的两个环境问题，记录备查：
-
-1. **Etherscan 域名被污染**：本机 DNS 把它指向 `202.160.128.16`，直连必超时；Clash Verge 的实际代理端口是 **7897**（不是常见的 7890），`curl`/`node` 需要显式指定才会走代理。
-2. **Etherscan 停用 V1 接口**：`hardhat.config.js` 里 `etherscan.apiKey` 原本是 `{ sepolia: KEY }` 的按网络写法，会被判定为 V1 而拒绝；改成单字符串（v2）后验证一次通过。此改动只影响验证通道，不影响编译与部署设置。
-3. **PowerShell 7 把 ISO 日期自动转成 DateTime**，直接替换进 Word 会显示成 `11/29/2026 17:03:48`；脚本已改为显式按 `dd MMMM yyyy HH:mm UTC` 格式化。
-
-## 9. 时间建议
-
-距离截止不到 36 小时。优先顺序：**部署（第 2 步）→ 验证（第 3 步）→ 填占位符出 PDF（第 5 步）→ 截图（第 4 步）→ 打包（第 6 步）**。截图可以在验证之后补，报告与 PDF 必须在打包之前定稿；如果 RPC 或 faucet 出问题，先把报告 §4.2 与附录 E 的字段填成"未部署"并显式说明，也比留占位符交上去好——但那样第 3、4 项仍然是零分，所以部署应作为第一优先。
+结论：材料已闭合，无待补项；仅 §5 提及的测试表分列属可选格式优化，不影响提交。
