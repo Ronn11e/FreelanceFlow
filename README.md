@@ -256,9 +256,11 @@ Residual risks are documented rather than hidden: the contract cannot judge off-
 - No partial payments, cancellation, fees, or ERC-20/ERC-721 support.
 - Refunds are never automatic: a passive client leaves the order `Funded` and the ETH escrowed indefinitely.
 - A client that is a contract rejecting ETH cannot be refunded (it would revert); EOAs are unaffected.
+- Forced ETH (`selfdestruct` or a block beneficiary) cannot be attributed to any order and cannot be swept; the total balance may therefore exceed the sum of open orders, although each order still settles exactly its recorded amount (F-04).
 - Deadline precision is one block timestamp (~12 s on Sepolia); parties should leave a margin.
 - Order ids are sequential; the contract is intended for low-to-moderate volume, not a high-throughput marketplace.
 - On-chain references are public forever; never store personal or confidential data, even hashed low-entropy values.
+- Sepolia is a test network: the ETH has no value and the contract has not been audited for mainnet economics.
 
 ## 14. Reproducing the submission package
 
