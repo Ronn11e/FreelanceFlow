@@ -2,6 +2,7 @@
 
 **CSIT5760 Blockchain and Smart Contracts — Individual Project**
 **Lin Yirong, 21191905**
+**Repository:** https://github.com/Ronn11e/FreelanceFlow
 
 FreelanceFlow escrows one native-ETH order per record between a client and a named freelancer. The client funds the order on creation. Before the deadline only the client can release the payment to the freelancer; at or after the deadline only the client can refund the deposit. Nothing executes automatically, and there is no owner, administrator, or pause role: authorisation is evaluated per order, and every state change is recorded by a public event so any third party can reconstruct an order from chain data.
 
@@ -277,13 +278,20 @@ Residual risks are documented rather than hidden: the contract cannot judge off-
 
 ```
 21191905_LinYirong_CSIT5760_FinalProject/
-├── report.pdf
+├── report.pdf                          # final report, 29 pages
+├── Project_Proposal_LinYirong_21191905.pdf / .docx
+│                                       # the November proposal, included as the course requires
 ├── README.md
-├── contracts/
-├── test/
-├── deployment/
-├── audit/
-└── screenshots/
+├── contracts/                          # FreelanceFlow.sol and the test-only mocks
+├── test/                               # test suite and captured test/gas output
+├── scripts/                            # deploy, interact, figures, packaging
+├── deployment/                         # deployment records and compiler input
+├── audit/                              # Slither output, verification proof, audit write-up
+├── report/                             # report source: docx, pdf, figures
+├── screenshots/                        # deployment, verification, testing
+├── hardhat.config.js
+├── package.json / package-lock.json
+└── .env.example / .gitignore
 ```
 
 Do not include `node_modules/`, `.env`, private keys, seed phrases, or API keys. The final PDF report is produced from `report/` — copy the exported PDF into the package root as `report.pdf`; the audit write-up referenced by the report lives in `audit/`, and the raw test and gas output in `test/`. After deploying, run `.\scripts\fill-report-placeholders.ps1 -RepoUrl "<repository>"` to replace the bracketed fields in the report and re-export the PDF in one step.
