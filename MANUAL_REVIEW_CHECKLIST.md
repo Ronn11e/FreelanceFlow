@@ -104,7 +104,7 @@ git status --porcelain                       # 期望无输出
 $p="E:\IT-SEM3\ip\21191905_LinYirong_CSIT5760_FinalProject"
 Get-ChildItem -LiteralPath $p -Recurse -File | Measure-Object   # 期望 Count = 37
 Get-FileHash "$p\report.pdf","$p\report\CSIT5760_Final_Project_Report_LinYirong_21191905.pdf" -Algorithm SHA256
-# 期望两者哈希相同（当前 37b835b3...9ee7）
+# 重打包后两者哈希应相同（当前源 PDF 为 a0bf4e93...70ab；若报告再改，哈希随之变化）
 ```
 
 ## 结论栏（你签字用）

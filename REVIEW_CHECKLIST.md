@@ -90,7 +90,7 @@ F-06 属流程问题且已修复，保留在表里说明审查在最后一步重
 | 报告 | `report/`（docx、pdf、`build_report.py`、figures） |
 | 截图 | `deployment.png`、`verification.png`、`testing.png` |
 | 禁带项 | 无 `.env`、无 `node_modules` / `artifacts` / `cache` / `coverage`，无密钥、助记词 |
-| PDF 一致性 | `report.pdf`、`report/…pdf` 与源 PDF 三者 SHA-256 一致（`47683442…60c2`） |
+| PDF 一致性 | `report.pdf`、`report/…pdf` 与源 PDF 必须逐字节一致；每次重打包后用 `Get-FileHash` 比对三者，不以固定哈希值作为判断依据 |
 
 打包命令：`.\scripts\package.ps1`。脚本会把 `report/` 整目录、`REVIEW_CHECKLIST.md` 与 `scripts/make-figures.ps1` 一并纳入，不再删减。
 
