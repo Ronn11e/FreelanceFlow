@@ -32,9 +32,10 @@ FreelanceFlow/
 │   └── fill-report-placeholders.ps1  # fills the report from the deployment record
 ├── deployment/                    # generated deployment records
 ├── audit/
-│   ├── README.md                  # scope, methodology, findings write-up
+│   ├── README.md                  # scope, methodology, findings log, retest evidence
 │   ├── slither-report.txt         # verbatim tool output
-│   └── slither-report.json        # machine-readable tool output
+│   ├── slither-report.json        # machine-readable tool output
+│   └── verification-proof.txt     # Etherscan v2 API record of the exact-match verification
 ├── report/
 │   ├── CSIT5760_Final_Project_Report_LinYirong_21191905.docx / .pdf
 │   ├── build_report.py            # fills the official template
@@ -141,27 +142,36 @@ The script writes two records and prints the full deployment metadata:
 
 It captures network, chain ID, contract address, deployer, transaction hash, block number and timestamp, compiler and optimizer settings, EVM version, deployment tool, deployment time and the Etherscan URL.
 
-Deployment record (fill in after deploying):
+Deployment record (Sepolia, 29 November 2026 — copied from `deployment/deployment-sepolia.json`):
 
 | Field | Value |
 |---|---|
 | Network / chain ID | Sepolia / `11155111` |
 | Contract | `FreelanceFlow` |
-| Contract address | `TBD — written by npm run deploy:sepolia` |
-| Deployer address | `TBD` |
-| Deployment tx hash | `TBD` |
-| Block number | `TBD` |
-| Compiler / optimizer | `0.8.24` / enabled, 200 runs |
+| Contract address | `0x042B2FC847A82202f4cBEAC638f1d38FCda062b1` |
+| Deployer address | `0xb56F832d46f01ad7E7B1f7DF5EbDE3A698B8cf9A` |
+| Deployment tx hash | `0x3a02bb61e3d1890e6f6ade7960a5a59b0f4cb25fad10d4dfc48232cbef0f8a24` |
+| Block number | `12238073` |
+| Block timestamp | 2026-11-29 17:03 UTC |
+| Compiler / optimizer | `0.8.24` (`0.8.24+commit.e11b9ed9`) / enabled, 200 runs |
 | EVM version | `paris` |
-| Etherscan URL | `TBD` |
+| Etherscan URL | https://sepolia.etherscan.io/address/0x042B2FC847A82202f4cBEAC638f1d38FCda062b1#code |
 
 ## 7. Verification on Etherscan
 
 ```bash
-npx hardhat verify --network sepolia <CONTRACT_ADDRESS>
+npx hardhat verify --network sepolia 0x042B2FC847A82202f4cBEAC638f1d38FCda062b1
 ```
 
-No constructor arguments are used. Verification must use the same compiler (`0.8.24`), optimizer (`enabled`, `200` runs) and EVM version (`paris`) as the deployment; these are fixed in `hardhat.config.js`, so no flags are needed. Paste the resulting `https://sepolia.etherscan.io/address/<address>#code` link into the table above and into the final report.
+No constructor arguments are used. Verification must use the same compiler
+(`0.8.24`), optimizer (`enabled`, `200` runs) and EVM version (`paris`) as the
+deployment; these are fixed in `hardhat.config.js`, so no flags are needed.
+
+The deployed source is verified: the contract page shows **Exact Match** with
+`v0.8.24+commit.e11b9ed9`, `Yes with 200 runs` and `paris` — the settings recorded
+in the table above. Note that `etherscan.apiKey` in `hardhat.config.js` is a bare
+string, which selects the Etherscan API v2 endpoint; the per-network object form
+is the retired v1 API and is rejected with a "deprecated V1 endpoint" error.
 
 ## 8. Interacting with the contract
 

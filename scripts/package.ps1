@@ -42,7 +42,7 @@ New-Item -ItemType Directory -Path $pkg -Force | Out-Null
 
 Copy-Item -LiteralPath $reportPdf -Destination (Join-Path $pkg "report.pdf")
 
-foreach ($dir in @("contracts", "test", "deployment", "audit", "screenshots", "scripts", "report\figures")) {
+foreach ($dir in @("contracts", "test", "deployment", "audit", "screenshots", "scripts", "report")) {
     $src = Join-Path $root $dir
     if (Test-Path -LiteralPath $src) {
         Copy-Item -LiteralPath $src -Destination (Join-Path $pkg $dir) -Recurse -Force
@@ -51,13 +51,10 @@ foreach ($dir in @("contracts", "test", "deployment", "audit", "screenshots", "s
     }
 }
 
-foreach ($file in @("README.md", "hardhat.config.js", "package.json", "package-lock.json", ".env.example", ".gitignore")) {
+foreach ($file in @("README.md", "REVIEW_CHECKLIST.md", "hardhat.config.js", "package.json", "package-lock.json", ".env.example", ".gitignore")) {
     $src = Join-Path $root $file
     if (Test-Path -LiteralPath $src) { Copy-Item -LiteralPath $src -Destination $pkg -Force }
 }
-
-# the report script is not needed in the package, but its figure source is kept
-Remove-Item -LiteralPath (Join-Path $pkg "scripts\make-figures.ps1") -ErrorAction SilentlyContinue
 
 if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
 Compress-Archive -Path $pkg -DestinationPath $zip -CompressionLevel Optimal -Force

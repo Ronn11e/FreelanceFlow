@@ -1,0 +1,13 @@
+Verification proof - queried 2026-11-30 16:39:47Z
+API: Etherscan v2 getsourcecode (chainid 11155111)
+Address: 0x042B2FC847A82202f4cBEAC638f1d38FCda062b1
+Status: 1 OK
+ContractName: FreelanceFlow
+CompilerVersion: v0.8.24+commit.e11b9ed9
+OptimizationUsed: 1 (1 = enabled)  Runs: 200
+EVMVersion: paris
+Proxy: 0  Implementation: 
+SourceCode present: True
+ABI length: 3583
+Page: https://sepolia.etherscan.io/address/0x042B2FC847A82202f4cBEAC638f1d38FCda062b1#code
+Badge observed: Source Code Verified - Exact Match (screenshots/verification.png)
